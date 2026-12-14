@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صدقة جارية لروح محمود طه</title>
+  <style>
+    body { background: #062D23; color: white; text-align: center; font-family: Tahoma, sans-serif; }
+    img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 4px solid #D4AF37; }
+    h1 { color: #D4AF37; }
+    a { color: #D4AF37; font-size: 22px; }
+    button, select { font-size: 22px; padding: 12px 30px; margin: 5px; border-radius: 30px; border: none; background: #D4AF37; color: black; }
+  </style>
+</head>
+<body>
+  <h1>صدقة جارية</h1>
+  <img src="photo.jpg" alt="محمود طه">
+  <h2>محمود طه</h2>
+  <p>اللهم اغفر له وارحمه</p>
+
+  <h2>السبحة</h2>
+  <select id="zikr" onchange="showCount()">
+    <option>سبحان الله وبحمده</option>
+    <option>الحمد لله</option>
+    <option>الله أكبر</option>
+    <option>أستغفر الله</option>
+    <option>اللهم صل على محمد</option>
+  </select>
+  <h1 id="count">0</h1>
+  <button onclick="tasbeeh()">سبّح</button>
+  <button onclick="resetCount()">تصفير</button>
+
+  <p><a href="azkar.html">☀️ أذكار الصباح والمساء</a></p>
+  <p><a href="mushaf.html">📖 المصحف</a></p>
+  <p><a href="duas.html">🤲 الأدعية وجوامع الدعاء</a></p>
+
+  <h2>إذاعة القرآن الكريم</h2>
+  <audio controls preload="none" src="https://stream.radiojar.com/8s5u5tpdtwzuv"></audio>
+
+  <script>
+    let counts = [0, 0, 0, 0, 0];
+    function showCount() {
+      const i = document.getElementById("zikr").selectedIndex;
+      document.getElementById("count").textContent = counts[i];
+    }
+    function tasbeeh() {
+      counts[document.getElementById("zikr").selectedIndex]++;
+      showCount();
+    }
+    function resetCount() {
+      counts[document.getElementById("zikr").selectedIndex] = 0;
+      showCount();
+    }
+  </script>
+</body>
+</html>
